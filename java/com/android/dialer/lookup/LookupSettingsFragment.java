@@ -22,10 +22,9 @@ import android.preference.Preference;
 import android.preference.ListPreference;
 import android.preference.PreferenceFragment;
 import android.preference.SwitchPreference;
+import android.provider.Settings;
 
 import com.android.dialer.R;
-
-import lineageos.providers.LineageSettings;
 
 import java.util.Arrays;
 
@@ -82,22 +81,22 @@ public class LookupSettingsFragment extends PreferenceFragment
     final ContentResolver cr = getActivity().getContentResolver();
 
     if (preference == enableForwardLookup) {
-      LineageSettings.System.putInt(cr, LineageSettings.System.ENABLE_FORWARD_LOOKUP,
+      Settings.System.putInt(cr, LookupSettings.ENABLE_FORWARD_LOOKUP,
           ((Boolean) newValue) ? 1 : 0);
     } else if (preference == enablePeopleLookup) {
-      LineageSettings.System.putInt(cr, LineageSettings.System.ENABLE_PEOPLE_LOOKUP,
+      Settings.System.putInt(cr, LookupSettings.ENABLE_PEOPLE_LOOKUP,
           ((Boolean) newValue) ? 1 : 0);
     } else if (preference == enableReverseLookup) {
-      LineageSettings.System.putInt(cr, LineageSettings.System.ENABLE_REVERSE_LOOKUP,
+      Settings.System.putInt(cr, LookupSettings.ENABLE_REVERSE_LOOKUP,
           ((Boolean) newValue) ? 1 : 0);
     } else if (preference == forwardLookupProvider) {
-      LineageSettings.System.putString(cr, LineageSettings.System.FORWARD_LOOKUP_PROVIDER,
+      Settings.System.putString(cr, LookupSettings.FORWARD_LOOKUP_PROVIDER,
           (String) newValue);
     } else if (preference == peopleLookupProvider) {
-      LineageSettings.System.putString(cr, LineageSettings.System.PEOPLE_LOOKUP_PROVIDER,
+      Settings.System.putString(cr, LookupSettings.PEOPLE_LOOKUP_PROVIDER,
           (String) newValue);
     } else if (preference == reverseLookupProvider) {
-      LineageSettings.System.putString(cr, LineageSettings.System.REVERSE_LOOKUP_PROVIDER,
+      Settings.System.putString(cr, LookupSettings.REVERSE_LOOKUP_PROVIDER,
           (String) newValue);
     }
 
@@ -106,21 +105,21 @@ public class LookupSettingsFragment extends PreferenceFragment
 
   private void restoreLookupProviderSwitches() {
     final ContentResolver cr = getActivity().getContentResolver();
-    enableForwardLookup.setChecked(LineageSettings.System.getInt(cr,
-        LineageSettings.System.ENABLE_FORWARD_LOOKUP, 0) != 0);
-    enablePeopleLookup.setChecked(LineageSettings.System.getInt(cr,
-        LineageSettings.System.ENABLE_PEOPLE_LOOKUP, 0) != 0);
-    enableReverseLookup.setChecked(LineageSettings.System.getInt(cr,
-        LineageSettings.System.ENABLE_REVERSE_LOOKUP, 0) != 0);
+    enableForwardLookup.setChecked(Settings.System.getInt(cr,
+        LookupSettings.ENABLE_FORWARD_LOOKUP, 0) != 0);
+    enablePeopleLookup.setChecked(Settings.System.getInt(cr,
+        LookupSettings.ENABLE_PEOPLE_LOOKUP, 0) != 0);
+    enableReverseLookup.setChecked(Settings.System.getInt(cr,
+        LookupSettings.ENABLE_REVERSE_LOOKUP, 0) != 0);
   }
 
   private void restoreLookupProviders() {
     restoreLookupProvider(forwardLookupProvider,
-        LineageSettings.System.FORWARD_LOOKUP_PROVIDER);
+        LookupSettings.FORWARD_LOOKUP_PROVIDER);
     restoreLookupProvider(peopleLookupProvider,
-        LineageSettings.System.PEOPLE_LOOKUP_PROVIDER);
+        LookupSettings.PEOPLE_LOOKUP_PROVIDER);
     restoreLookupProvider(reverseLookupProvider,
-        LineageSettings.System.REVERSE_LOOKUP_PROVIDER);
+        LookupSettings.REVERSE_LOOKUP_PROVIDER);
   }
 
   private void restoreLookupProvider(ListPreference pref, String key) {
@@ -130,10 +129,10 @@ public class LookupSettingsFragment extends PreferenceFragment
     }
 
     final ContentResolver cr = getActivity().getContentResolver();
-    String provider = LineageSettings.System.getString(cr, key);
+    String provider = Settings.System.getString(cr, key);
     if (provider == null) {
       pref.setValueIndex(0);
-      LineageSettings.System.putString(cr, key, pref.getValue());
+      Settings.System.putString(cr, key, pref.getValue());
     } else {
       pref.setValue(provider);
     }

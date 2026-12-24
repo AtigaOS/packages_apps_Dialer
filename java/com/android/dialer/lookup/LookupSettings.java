@@ -22,8 +22,6 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.provider.Settings;
 
-import lineageos.providers.LineageSettings;
-
 import java.util.List;
 
 public final class LookupSettings {
@@ -48,41 +46,48 @@ public final class LookupSettings {
   public static final String RLP_AUSKUNFT = "Auskunft";
   public static final String RLP_DEFAULT = RLP_OPENCNAM;
 
+  /** Settings keys */
+  public static final String ENABLE_FORWARD_LOOKUP = "enable_forward_lookup";
+  public static final String ENABLE_PEOPLE_LOOKUP = "enable_people_lookup";
+  public static final String ENABLE_REVERSE_LOOKUP = "enable_reverse_lookup";
+  public static final String FORWARD_LOOKUP_PROVIDER = "forward_lookup_provider";
+  public static final String PEOPLE_LOOKUP_PROVIDER = "people_lookup_provider";
+  public static final String REVERSE_LOOKUP_PROVIDER = "reverse_lookup_provider";
+  public static final String DIALER_OPENCNAM_ACCOUNT_SID = "dialer_opencnam_account_sid";
+  public static final String DIALER_OPENCNAM_AUTH_TOKEN = "dialer_opencnam_auth_token";
+
   private LookupSettings() {
   }
 
   public static boolean isForwardLookupEnabled(Context context) {
-    return LineageSettings.System.getInt(context.getContentResolver(),
-        LineageSettings.System.ENABLE_FORWARD_LOOKUP, 0) != 0;
+    return Settings.System.getInt(context.getContentResolver(),
+        ENABLE_FORWARD_LOOKUP, 0) != 0;
   }
 
   public static boolean isPeopleLookupEnabled(Context context) {
-    return LineageSettings.System.getInt(context.getContentResolver(),
-        LineageSettings.System.ENABLE_PEOPLE_LOOKUP, 0) != 0;
+    return Settings.System.getInt(context.getContentResolver(),
+        ENABLE_PEOPLE_LOOKUP, 0) != 0;
   }
 
   public static boolean isReverseLookupEnabled(Context context) {
-    return LineageSettings.System.getInt(context.getContentResolver(),
-        LineageSettings.System.ENABLE_REVERSE_LOOKUP, 0) != 0;
+    return Settings.System.getInt(context.getContentResolver(),
+        ENABLE_REVERSE_LOOKUP, 0) != 0;
   }
 
   public static String getForwardLookupProvider(Context context) {
-    return getLookupProvider(context,
-        LineageSettings.System.FORWARD_LOOKUP_PROVIDER, FLP_DEFAULT);
+    return getLookupProvider(context, FORWARD_LOOKUP_PROVIDER, FLP_DEFAULT);
   }
 
   public static String getPeopleLookupProvider(Context context) {
-    return getLookupProvider(context,
-        LineageSettings.System.PEOPLE_LOOKUP_PROVIDER, PLP_DEFAULT);
+    return getLookupProvider(context, PEOPLE_LOOKUP_PROVIDER, PLP_DEFAULT);
   }
 
   public static String getReverseLookupProvider(Context context) {
-    String provider = getLookupProvider(context,
-        LineageSettings.System.REVERSE_LOOKUP_PROVIDER, RLP_DEFAULT);
+    String provider = getLookupProvider(context, REVERSE_LOOKUP_PROVIDER, RLP_DEFAULT);
 
     if ("Google".equals(provider)) {
-      LineageSettings.System.putString(context.getContentResolver(),
-          LineageSettings.System.REVERSE_LOOKUP_PROVIDER, RLP_DEFAULT);
+      Settings.System.putString(context.getContentResolver(),
+          REVERSE_LOOKUP_PROVIDER, RLP_DEFAULT);
       provider = RLP_DEFAULT;
     }
 
@@ -91,10 +96,10 @@ public final class LookupSettings {
 
   private static String getLookupProvider(Context context, String key, String defaultValue) {
     ContentResolver cr = context.getContentResolver();
-    String provider = LineageSettings.System.getString(cr, key);
+    String provider = Settings.System.getString(cr, key);
 
     if (provider == null) {
-      LineageSettings.System.putString(cr, key, defaultValue);
+      Settings.System.putString(cr, key, defaultValue);
       return defaultValue;
     }
 
